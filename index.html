@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitt Professional Admin &mdash; Instructional Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1A2B;
+  --navy-deep:#001F3F;
+  --navy:#00376B;
+  --blue:#0B4FA3;
+  --gold:#FFB81C;
+  --gold-deep:#C98A00;
+  --paper:#F6F7F9;
+  --panel:#FFFFFF;
+  --muted:#5B6472;
+  --line:#E1E4EA;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#EAEDF2;
+    --navy-deep:#00152A;
+    --navy:#062A4D;
+    --blue:#4C8DE0;
+    --gold:#FFC94D;
+    --gold-deep:#FFB81C;
+    --paper:#0B1220;
+    --panel:#121A2B;
+    --muted:#9AA5B5;
+    --line:#223049;
+  }
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'IBM Plex Sans', -apple-system, sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+}
+h1,h2,h3{
+  font-family:'Source Serif 4', Georgia, serif;
+  margin:0;
+  color:var(--ink);
+}
+p{margin:0 0 1em 0; max-width:66ch;}
+a{color:var(--blue);}
+img{max-width:100%;display:block;}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--navy-deep);padding:.6em 1em;z-index:200;}
+.skip-link:focus{left:1em;top:1em;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color:#F4F6FA;
+  padding:4.5rem 1.5rem 3.5rem;
+}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.eyebrow-pill{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy-deep);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-weight:600;
+  font-size:.8rem;
+  letter-spacing:.02em;
+  padding:.35em 1em;
+  border-radius:999px;
+  margin-bottom:1.4rem;
+  opacity:0;
+  animation: rise .6s ease-out .1s forwards;
+}
+.hero h1{
+  font-size:clamp(2rem, 4vw, 3.1rem);
+  font-weight:600;
+  line-height:1.15;
+  max-width:18ch;
+  color:#fff;
+  opacity:0;
+  animation: rise .7s ease-out .22s forwards;
+}
+.hero .dek{
+  margin-top:1.3rem;
+  font-size:1.1rem;
+  max-width:62ch;
+  color:#C9D6E8;
+  opacity:0;
+  animation: rise .7s ease-out .36s forwards;
+}
+.hero .dek strong{color:#fff;font-weight:600;}
+.byline{
+  margin-top:1.4rem;
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:.95rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--gold);
+  opacity:0;
+  animation: rise .7s ease-out .44s forwards;
+}
+@media (prefers-reduced-motion: reduce){ .byline{animation:none;opacity:1;} }
+.stat-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2.4rem;
+  margin-top:2.4rem;
+  opacity:0;
+  animation: rise .7s ease-out .5s forwards;
+}
+.stat-row div{min-width:120px;}
+.stat-num{font-family:'Source Serif 4',serif;font-size:2rem;color:var(--gold);line-height:1;}
+.stat-label{font-size:.85rem;color:#9FB0C8;margin-top:.3rem;}
+@keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@media (prefers-reduced-motion: reduce){
+  .eyebrow-pill,.hero h1,.hero .dek,.stat-row{animation:none;opacity:1;}
+}
+
+.edit-note{
+  max-width:1180px;margin:0 auto; padding: 0 1.5rem;
+}
+.edit-note p{
+  font-size:.82rem;color:#9FB0C8;font-style:italic;margin-top:1.2rem;max-width:70ch;
+}
+.edit-note .linkedin-link{
+  font-style:normal;
+  font-size:.9rem;
+}
+.edit-note .linkedin-link a{
+  color:var(--blue);
+  font-weight:600;
+  text-decoration:none;
+}
+.edit-note .linkedin-link a:hover{
+  text-decoration:underline;
+}
+
+/* LAYOUT */
+.layout{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 1.5rem;
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:3rem;
+  align-items:start;
+}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;}
+}
+
+/* NAV */
+.sidenav{
+  position:sticky;
+  top:0;
+  padding-top:2.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:.1rem;
+}
+@media (max-width:860px){
+  .sidenav{
+    position:static;
+    flex-direction:row;
+    overflow-x:auto;
+    gap:.4rem;
+    padding:1rem 0;
+    border-bottom:1px solid var(--line);
+    -webkit-overflow-scrolling:touch;
+  }
+}
+.nav-link{
+  font-size:.88rem;
+  color:var(--muted);
+  text-decoration:none;
+  padding:.5em .2em;
+  border-left:2px solid transparent;
+  padding-left:.9em;
+  white-space:nowrap;
+  transition:color .15s, border-color .15s;
+}
+.nav-link:hover{color:var(--blue);}
+.nav-link.active{color:var(--navy);font-weight:600;border-left-color:var(--gold);}
+@media (max-width:860px){
+  .nav-link{border-left:none;border-bottom:2px solid transparent;padding:.4em .7em;}
+  .nav-link.active{border-bottom-color:var(--gold);}
+}
+
+/* MAIN */
+main{padding-top:2.5rem; padding-bottom:4rem; min-width:0;}
+
+.module{
+  padding:2.6rem 0;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:1.2rem;
+}
+.module:last-child{border-bottom:none;}
+.module-head{margin-bottom:1rem;}
+.pill{
+  display:inline-block;
+  font-size:.74rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--navy-deep);
+  background:var(--gold);
+  padding:.28em .85em;
+  border-radius:999px;
+  margin-bottom:.7rem;
+}
+@media (prefers-color-scheme: dark){ .pill{color:#1a1200;} }
+.module h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;max-width:28ch;}
+.module-intro{margin-top:.9rem;color:var(--ink);}
+.module-intro p{color:var(--ink);}
+
+.shot-grid{
+  margin-top:1.6rem;
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1.4rem;
+}
+@media (max-width:900px){ .shot-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){ .shot-grid{grid-template-columns:1fr;} }
+
+.shot{
+  margin:0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  overflow:hidden;
+  cursor:zoom-in;
+  transition:border-color .15s, transform .15s;
+}
+.shot:hover, .shot:focus-visible{border-color:var(--blue); transform:translateY(-2px);}
+.shot:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+.shot-frame{
+  aspect-ratio:4/3.1;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.shot-frame img{width:100%;height:100%;object-fit:contain;}
+.shot figcaption{
+  padding:.85em 1em 1.05em;
+  font-size:.86rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;inset:0;
+  background:rgba(5,10,20,.88);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  z-index:300;
+}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:100%;max-height:85vh;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.lightbox-close{
+  position:absolute;top:1.2rem;right:1.4rem;
+  background:none;border:none;color:#fff;
+  font-size:1.8rem;line-height:1;cursor:pointer;
+  width:44px;height:44px;
+}
+.lightbox-cap{
+  position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);
+  color:#D8E0EC;font-size:.9rem;max-width:70ch;text-align:center;padding:0 1rem;
+}
+
+/* FOOTER */
+.case-block{padding:2.6rem 0;border-bottom:1px solid var(--line);}
+.case-head{display:flex;gap:1.1rem;align-items:baseline;margin-bottom:1.3rem;}
+.case-no{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:#fff;background:var(--navy);width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.case-head h2{font-family:'Source Serif 4',serif;font-size:1.5rem;margin:0;color:var(--ink);}
+.case-sub{color:var(--muted);font-size:.88rem;margin:.1rem 0 0;}
+.case-lede{font-size:1.02rem;color:var(--muted);max-width:68ch;margin:0 0 1rem;}
+.addie-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem;}
+.addie-list li{display:flex;gap:1rem;}
+.addie-tag{font-family:'Source Serif 4',serif;font-weight:600;font-size:.92rem;color:var(--navy);width:6.2rem;flex-shrink:0;}
+.addie-list p{margin:0;font-size:.92rem;color:var(--muted);}
+.mod{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:.5rem;overflow:hidden;}
+.mod summary{list-style:none;cursor:pointer;padding:.85rem 1.1rem;display:flex;gap:.9rem;align-items:center;font-weight:500;font-size:.92rem;}
+.mod summary::-webkit-details-marker{display:none;}
+.mod summary .idx{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--navy);width:1.6rem;flex-shrink:0;}
+.mod summary .arrow{margin-left:auto;color:var(--muted);font-size:.78rem;transition:transform .15s ease;}
+.mod[open] summary .arrow{transform:rotate(90deg);}
+.mod .mod-body{padding:0 1.1rem 1rem 3.5rem;color:var(--muted);font-size:.88rem;}
+.pillbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem;}
+.case-pill{font-size:.78rem;padding:.35em .85em;border-radius:999px;background:var(--panel);color:var(--navy);border:1px solid var(--line);}
+.case-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;}
+@media (max-width:760px){ .case-tools{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:480px){ .case-tools{grid-template-columns:1fr;} }
+.case-tool{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.9rem 1rem;}
+.case-tool-name{font-weight:600;font-size:.88rem;margin-bottom:.25rem;}
+.case-tool-role{font-size:.78rem;color:var(--muted);}
+.case-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+@media (max-width:760px){ .case-cols{grid-template-columns:1fr;} }
+.case-cols h4{font-size:.92rem;margin-bottom:.5rem;}
+.case-cols ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.86rem;}
+.case-cols li{margin-bottom:.4rem;}
+.case-divider{text-align:center;margin:2rem 0;padding-top:1.5rem;border-top:3px solid var(--navy);}
+.case-divider span{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+.case-closing{background:var(--navy);color:#fff;border-radius:12px;padding:2.6rem 2rem;margin:2.5rem 0 1rem;text-align:center;}
+.case-closing h2{color:#fff;font-size:1.4rem;max-width:30ch;margin:0 auto .7rem;font-family:'Source Serif 4',serif;}
+.case-closing p{color:rgba(255,255,255,.8);max-width:48ch;margin:0 auto;font-size:.92rem;}
+.case-closing-contact{margin-top:1.1rem;font-size:.86rem;}
+.case-closing-contact a{color:#fff;text-decoration:underline;}
+.case-note-banner{background:#FFF7E6;border-bottom:1px solid #F0D9A6;color:#6B5420;font-size:.85rem;text-align:center;padding:.7rem 1rem;}
+
+footer{
+  background:var(--navy-deep);
+  color:#B9C6DA;
+  padding:3rem 1.5rem;
+}
+footer .footer-inner{max-width:1180px;margin:0 auto;}
+footer h3{color:#fff;font-weight:600;font-size:1.2rem;margin-bottom:.7rem;}
+footer p{color:#B9C6DA;max-width:60ch;}
+footer a{color:var(--gold);}
+footer .contact{
+  margin-top:1.2rem;
+  font-size:.9rem;
+  color:#D8E0EC;
+  font-weight:500;
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow-pill">Pitt EDGE &middot; Pitt Professional Admin</span>
+    <h1>Training Subaccount Administrators for Pitt Professional &amp; Accredible</h1>
+    <p class="dek">An instructional design portfolio piece: a six-module Canvas course that trains new Pitt Professional subaccount administrators on <strong>governance, course builds, and Accredible credentialing</strong> &mdash; the same systems documented in the Pitt Professional Operations &amp; Governance case study on the main portfolio.</p>
+    <p class="byline">Deanna Gilkey Schmuck, MS</p>
+    <div class="stat-row">
+      <div><div class="stat-num">6</div><div class="stat-label">modules, Getting Started through Troubleshooting</div></div>
+      <div><div class="stat-num">2</div><div class="stat-label">systems administered: Canvas subaccounts &amp; Accredible</div></div>
+      <div><div class="stat-num">1</div><div class="stat-label">knowledge check &amp; completion certificate</div></div>
+    </div>
+  </div>
+</header>
+
+
+<div class="edit-note">
+  <p class="linkedin-link"><a href="https://www.linkedin.com/in/deanna-gilkey-schmuck-ms-70217313" target="_blank" rel="noopener">Connect with me on LinkedIn &rarr;</a></p>
+</div>
+
+<div class="layout">
+  <nav class="sidenav" aria-label="Module navigation">
+          <a class="nav-link" href="#overview" data-target="overview">Overview</a>
+          <a class="nav-link" href="#module-0" data-target="module-0">Module 0</a>
+          <a class="nav-link" href="#module-1" data-target="module-1">Module 1</a>
+          <a class="nav-link" href="#module-2" data-target="module-2">Module 2</a>
+          <a class="nav-link" href="#module-3" data-target="module-3">Module 3</a>
+          <a class="nav-link" href="#module-4" data-target="module-4">Module 4</a>
+          <a class="nav-link" href="#module-5" data-target="module-5">Module 5</a>
+          <a class="nav-link" href="#completion" data-target="completion">Completion</a>
+  </nav>
+
+  <main id="main-content">
+    <section class="case-block" id="case-problem">
+      <div class="case-head"><span class="case-no">01</span><div><h2>The problem</h2><p class="case-sub">Why this course needed to exist</p></div></div>
+      <p class="case-lede">New Pitt Professional subaccount administrators needed to run governance, build courses to standard, and issue Accredible credentials &mdash; three distinct systems that, until this course existed, had no single onboarding path. The brief: one course covering the full administrator role, from first login to troubleshooting the issues that come up once you're actually running things.</p>
+    </section>
+
+    <section class="case-block" id="case-process">
+      <div class="case-head"><span class="case-no">02</span><div><h2>Process</h2><p class="case-sub">An ADDIE-grounded build, applied end to end</p></div></div>
+      <ul class="addie-list">
+        <li><span class="addie-tag">Analyze</span><p>Mapped the full administrator role &mdash; course builds, subaccount governance, and Accredible credentialing &mdash; against what a new admin actually needs to know before touching any of the three.</p></li>
+        <li><span class="addie-tag">Design</span><p>Sequenced the course so each system builds on the last: the Pitt Professional ecosystem first, then course builds, then subaccount administration, then Accredible, then troubleshooting across both.</p></li>
+        <li><span class="addie-tag">Develop</span><p>Built six modules in Canvas, each closing with a Wrap-Up and Summary so the administrator always knows what just landed before moving on.</p></li>
+        <li><span class="addie-tag">Implement</span><p>Closed the course with a dedicated troubleshooting module for both Pitt Professional and Accredible, so administrators have a reference for problems, not just procedures.</p></li>
+        <li><span class="addie-tag">Evaluate</span><p>Closed the loop with a knowledge check and completion certificate &mdash; the same certificate shown elsewhere on this portfolio.</p></li>
+      </ul>
+    </section>
+
+    <section class="case-block" id="case-architecture">
+      <div class="case-head"><span class="case-no">03</span><div><h2>Course map</h2><p class="case-sub">Six modules, each building on the last</p></div></div>
+      <p class="case-lede">Expand a module to see what it covers. Every module after Module 0 closes with a Wrap-Up and Summary.</p>
+      <details class="mod"><summary><span class="idx">00</span> Start Here <span class="arrow">&#9656;</span></summary><div class="mod-body">Technical support channels and a Canvas 101 refresher before any Pitt Professional&ndash;specific content begins.</div></details>
+      <details class="mod"><summary><span class="idx">01</span> The Pitt Professional Ecosystem <span class="arrow">&#9656;</span></summary><div class="mod-body">What Pitt Professional is, the learner's access and enrollment journey, and an overview of the subaccount administrator role itself.</div></details>
+      <details class="mod"><summary><span class="idx">02</span> Pitt Professional Course Builds <span class="arrow">&#9656;</span></summary><div class="mod-body">The EDGE course template, course settings and navigation, administrative attributes, and how quality assurance works at Pitt EDGE.</div></details>
+      <details class="mod"><summary><span class="idx">03</span> Canvas Subaccount Administration in Pitt Professional <span class="arrow">&#9656;</span></summary><div class="mod-body">Foundations of subaccount administration, roles/permissions/scope of access, day-to-day management, reporting and analytics, governance and administrative standards, and creating a Canvas Catalog listing.</div></details>
+      <details class="mod"><summary><span class="idx">04</span> Accredible Credentials Administration <span class="arrow">&#9656;</span></summary><div class="mod-body">Navigating Accredible, creating and managing groups, issuing credentials through Canvas integration or manually, configuring completion requirements, communicating with learners, monitoring impact with analytics, and administrative roles/governance.</div></details>
+      <details class="mod"><summary><span class="idx">05</span> Troubleshooting: Pitt Professional &amp; Accredible <span class="arrow">&#9656;</span></summary><div class="mod-body">Dedicated troubleshooting support for both platforms, closing out the course before the knowledge check and completion certificate.</div></details>
+    </section>
+
+    <section class="case-block" id="case-stack">
+      <div class="case-head"><span class="case-no">04</span><div><h2>What the course covers, by system</h2><p class="case-sub">Two platforms, one administrator</p></div></div>
+      <div class="case-cols">
+        <div>
+          <h4>Canvas subaccount administration</h4>
+          <ul><li>Roles, permissions, and scope of access</li><li>Day-to-day subaccount management</li><li>Reporting and analytics</li><li>Governance and administrative standards</li><li>Creating a Canvas Catalog listing</li></ul>
+        </div>
+        <div>
+          <h4>Accredible credentialing</h4>
+          <ul><li>Creating and managing groups</li><li>Issuing credentials &mdash; Canvas integration or manual</li><li>Configuring completion requirements</li><li>Communicating with learners</li><li>Monitoring impact with analytics</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-block" id="case-governance">
+      <div class="case-head"><span class="case-no">05</span><div><h2>Governance</h2><p class="case-sub">The same standards documented in the main portfolio's governance case study</p></div></div>
+      <p class="case-lede">Module 3 includes a dedicated section on governance and administrative standards, and walks administrators through creating a Canvas Catalog listing &mdash; the same workflow behind the <strong>Pitt Professional Operations &amp; Governance</strong> case study elsewhere on this portfolio. This course is where that workflow gets taught to the administrators who'll use it.</p>
+    </section>
+
+    <section class="case-block" id="case-support">
+      <div class="case-head"><span class="case-no">06</span><div><h2>Troubleshooting</h2><p class="case-sub">A dedicated module, not an afterthought</p></div></div>
+      <p class="case-lede">Module 5 is troubleshooting support for both Pitt Professional and Accredible, split into its own module rather than scattered across the course &mdash; so once an administrator is actually running things and something breaks, there's one place to go back to.</p>
+    </section>
+
+    <section class="case-block" id="case-assessment">
+      <div class="case-head"><span class="case-no">07</span><div><h2>Assessment</h2><p class="case-sub">Closing the loop</p></div></div>
+      <p class="case-lede">The course closes with a knowledge check and a completion certificate &mdash; the same certificate shown in the Certifications section of the main portfolio, completed as both the course's designer and a required participant.</p>
+    </section>
+
+    <div class="case-divider">
+      <span>The build, module by module</span>
+    </div>
+
+
+      <section class="module" id="overview">
+        <div class="module-head">
+          <span class="pill">Course Overview</span>
+          <h2>Pitt Professional Administration Training</h2>
+        </div>
+        <div class="module-intro">
+          <p>Welcome to the Pitt EDGE Pitt Professional Subaccount Administration Training. This course is designed to provide administrators with the knowledge and skills needed to effectively manage Pitt Professional learning environments, including user administration, governance, permissions, and platform configuration.</p>
+          <p>The course outline below (Module 0 through Course Completion) maps directly to the course map shown earlier on this page.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-overview-landing.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-overview-landing.png" alt="The course landing page &amp;mdash; Start Here, Modules, and Technical Support links up top, with the full course outline below: Module 0 through Course Completion." loading="lazy"></div>
+            <figcaption>The course landing page &mdash; Start Here, Modules, and Technical Support links up top, with the full course outline below: Module 0 through Course Completion.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="module-0">
+        <div class="module-head">
+          <span class="pill">Module 0</span>
+          <h2>Getting Started in This Course</h2>
+        </div>
+        <div class="module-intro">
+          <p>Before any Pitt Professional&ndash;specific content begins, Module 0 orients administrators to how the course itself works &mdash; its structure, what to expect, and how to navigate it.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-m0-getting-started.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m0-getting-started.png" alt="How This Course Works and How to Navigate This Course &amp;mdash; setting expectations (overview, materials, knowledge check, certificate) before a single administrative task is taught." loading="lazy"></div>
+            <figcaption>How This Course Works and How to Navigate This Course &mdash; setting expectations (overview, materials, knowledge check, certificate) before a single administrative task is taught.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="module-1">
+        <div class="module-head">
+          <span class="pill">Module 1</span>
+          <h2>The Pitt Professional Ecosystem</h2>
+        </div>
+        <div class="module-intro">
+          <p>Module 1 builds the foundation every later module depends on: what Pitt Professional actually is, how learners move through it, who the other stakeholders are, and where the subaccount administrator role sits in that shared ecosystem.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-m1-overview-objectives.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-overview-objectives.png" alt="Opens with a guiding question &amp;mdash; how Pitt systems, stakeholders, and processes work together &amp;mdash; and five learning objectives the rest of the module builds toward." loading="lazy"></div>
+            <figcaption>Opens with a guiding question &mdash; how Pitt systems, stakeholders, and processes work together &mdash; and five learning objectives the rest of the module builds toward.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-intro.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-intro.png" alt="Defines Pitt Professional as the University&#x27;s LMS for non-credit professional learning, then breaks down the three learning modalities it supports: face-to-face, hybrid, and fully online &amp;amp; self-paced." loading="lazy"></div>
+            <figcaption>Defines Pitt Professional as the University's LMS for non-credit professional learning, then breaks down the three learning modalities it supports: face-to-face, hybrid, and fully online &amp; self-paced.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-core-systems.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-core-systems.png" alt="Separates Canvas Catalog (the public-facing registration storefront) from Canvas LMS (where the actual learning happens) &amp;mdash; with a real screenshot of the Pitt Professional Catalog showing how learners browse offerings." loading="lazy"></div>
+            <figcaption>Separates Canvas Catalog (the public-facing registration storefront) from Canvas LMS (where the actual learning happens) &mdash; with a real screenshot of the Pitt Professional Catalog showing how learners browse offerings.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-learner-access.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-learner-access.png" alt="A key detail new administrators need early: Pitt Professional runs its own account system, separate from the University&#x27;s single sign-on, so even Pitt-affiliated learners create a distinct Pitt Professional account." loading="lazy"></div>
+            <figcaption>A key detail new administrators need early: Pitt Professional runs its own account system, separate from the University's single sign-on, so even Pitt-affiliated learners create a distinct Pitt Professional account.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-learner-journey.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-learner-journey.png" alt="A six-step diagram of the full learner journey &amp;mdash; discover via Catalog, register, enrollment processed, enter Canvas LMS, complete activities, badge or certificate issued &amp;mdash; tying Catalog and LMS together into one path." loading="lazy"></div>
+            <figcaption>A six-step diagram of the full learner journey &mdash; discover via Catalog, register, enrollment processed, enter Canvas LMS, complete activities, badge or certificate issued &mdash; tying Catalog and LMS together into one path.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-role-overview.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-role-overview.png" alt="Defines the subaccount administrator&#x27;s actual responsibilities (catalog listings, registrations, learner support, progress monitoring) and where they sit among learners, instructors, instructional designers, and the Pitt Professional team." loading="lazy"></div>
+            <figcaption>Defines the subaccount administrator's actual responsibilities (catalog listings, registrations, learner support, progress monitoring) and where they sit among learners, instructors, instructional designers, and the Pitt Professional team.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-permission-boundaries.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-permission-boundaries.png" alt="Introduces least-privilege access as a named best practice before teaching any permission mechanics, then hands off to a Canvas admin-navigation video so administrators see the interface before using it." loading="lazy"></div>
+            <figcaption>Introduces least-privilege access as a named best practice before teaching any permission mechanics, then hands off to a Canvas admin-navigation video so administrators see the interface before using it.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m1-summary.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m1-summary.png" alt="Closes by connecting what was just covered &amp;mdash; the ecosystem, the learner journey, the stakeholders &amp;mdash; to what&#x27;s coming next: the tools and governance practices used to actually manage Pitt Professional offerings." loading="lazy"></div>
+            <figcaption>Closes by connecting what was just covered &mdash; the ecosystem, the learner journey, the stakeholders &mdash; to what's coming next: the tools and governance practices used to actually manage Pitt Professional offerings.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="module-2">
+        <div class="module-head">
+          <span class="pill">Module 2</span>
+          <h2>Pitt Professional Course Builds</h2>
+        </div>
+        <div class="module-intro">
+          <p>Module 2 moves from ecosystem concepts to the actual course build: the Pitt EDGE course template, the settings and attributes that need review before launch, and the quality standards every build is held to.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-m2-overview-objectives.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-overview-objectives.png" alt="A guiding question &amp;mdash; how Pitt Professional courses get built on the Pitt Online template and University development practices &amp;mdash; and four objectives covering the template, build components, quality expectations, and roles." loading="lazy"></div>
+            <figcaption>A guiding question &mdash; how Pitt Professional courses get built on the Pitt Online template and University development practices &mdash; and four objectives covering the template, build components, quality expectations, and roles.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m2-course-template.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-course-template.png" alt="The EDGE Course Template explained as a standardized framework that auto-populates for every course in the Pitt EDGE subaccount, with an interactive hotspot walkthrough of the actual Pitt Online homepage layout." loading="lazy"></div>
+            <figcaption>The EDGE Course Template explained as a standardized framework that auto-populates for every course in the Pitt EDGE subaccount, with an interactive hotspot walkthrough of the actual Pitt Online homepage layout.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m2-module0-layout.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-module0-layout.png" alt="A real screenshot of a built Module 0 &amp;mdash; nine standard orientation items from Start Here through the Course Q&amp;amp;A Forum &amp;mdash; showing administrators what the template&#x27;s orientation module actually looks like once built." loading="lazy"></div>
+            <figcaption>A real screenshot of a built Module 0 &mdash; nine standard orientation items from Start Here through the Course Q&amp;A Forum &mdash; showing administrators what the template's orientation module actually looks like once built.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m2-settings-attributes.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-settings-attributes.png" alt="Walks through Settings &amp;rarr; Course Details field by field &amp;mdash; course name, code, time zone, participation dates, visibility, enrollment, and grading &amp;mdash; as the pre-launch checklist administrators actually use." loading="lazy"></div>
+            <figcaption>Walks through Settings &rarr; Course Details field by field &mdash; course name, code, time zone, participation dates, visibility, enrollment, and grading &mdash; as the pre-launch checklist administrators actually use.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m2-navigation-homepage.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-navigation-homepage.png" alt="Course Navigation, Home Page Configuration, and Administrative Attributes, each with its own Settings location and a specific tip &amp;mdash; e.g., verifying the Front Page is actually set as Home before launch." loading="lazy"></div>
+            <figcaption>Course Navigation, Home Page Configuration, and Administrative Attributes, each with its own Settings location and a specific tip &mdash; e.g., verifying the Front Page is actually set as Home before launch.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m2-quality-standards.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-quality-standards.png" alt="Project charters and Pitt EDGE&#x27;s quality standards, anchored by a named KPI: 100% of Essential Design Standards met for every course, covering accessibility, usability, and learner experience." loading="lazy"></div>
+            <figcaption>Project charters and Pitt EDGE's quality standards, anchored by a named KPI: 100% of Essential Design Standards met for every course, covering accessibility, usability, and learner experience.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m2-summary.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m2-summary.png" alt="Ties the template, homepage, settings, and quality standards together as what keeps every Pitt Professional course consistent, accessible, and ready to launch." loading="lazy"></div>
+            <figcaption>Ties the template, homepage, settings, and quality standards together as what keeps every Pitt Professional course consistent, accessible, and ready to launch.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="module-3">
+        <div class="module-head">
+          <span class="pill">Module 3</span>
+          <h2>Canvas Subaccount Administration in Pitt Professional</h2>
+        </div>
+        <div class="module-intro">
+          <p>Module 3 is the core of the administrator role: the Canvas account hierarchy, roles and permissions, day-to-day subaccount management, reporting, governance, and &mdash; the step that connects directly to the Pitt Professional Operations &amp; Governance case study elsewhere on this portfolio &mdash; creating a Canvas Catalog listing.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-m3-overview-objectives.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-overview-objectives.png" alt="A guiding question tying the whole module together &amp;mdash; how administrators use Canvas tools, permissions, governance, and Catalog processes in combination &amp;mdash; with five learning objectives." loading="lazy"></div>
+            <figcaption>A guiding question tying the whole module together &mdash; how administrators use Canvas tools, permissions, governance, and Catalog processes in combination &mdash; with five learning objectives.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-foundation-hierarchy.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-foundation-hierarchy.png" alt="Introduces the Canvas account hierarchy as the foundation for everything else in the module: every environment starts with one Root Account, with Subaccounts layered beneath it to mirror an institution&#x27;s structure." loading="lazy"></div>
+            <figcaption>Introduces the Canvas account hierarchy as the foundation for everything else in the module: every environment starts with one Root Account, with Subaccounts layered beneath it to mirror an institution's structure.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-hierarchy-diagram.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-hierarchy-diagram.png" alt="A worked hierarchy example &amp;mdash; root account down through subaccounts, courses, and sections &amp;mdash; used to make the abstract structure concrete before applying it to Pitt Professional." loading="lazy"></div>
+            <figcaption>A worked hierarchy example &mdash; root account down through subaccounts, courses, and sections &mdash; used to make the abstract structure concrete before applying it to Pitt Professional.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-scenario-launching.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-scenario-launching.png" alt="A practice scenario (launching a new Project Management certificate program) with three flip-card reflection questions on where a new program belongs in the hierarchy." loading="lazy"></div>
+            <figcaption>A practice scenario (launching a new Project Management certificate program) with three flip-card reflection questions on where a new program belongs in the hierarchy.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-roles-intro.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-roles-intro.png" alt="Defines the three terms administrators need before touching permissions: Role, Permission, and Scope of Access, each with a concrete Canvas example." loading="lazy"></div>
+            <figcaption>Defines the three terms administrators need before touching permissions: Role, Permission, and Scope of Access, each with a concrete Canvas example.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-roles-table.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-roles-table.png" alt="The full course-level role table used within Pitt Professional &amp;mdash; Student, Teacher, Facilitator, TA, Designer, Data Analyst, Observer &amp;mdash; each with its purpose and typical responsibilities." loading="lazy"></div>
+            <figcaption>The full course-level role table used within Pitt Professional &mdash; Student, Teacher, Facilitator, TA, Designer, Data Analyst, Observer &mdash; each with its purpose and typical responsibilities.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-key-differences.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-key-differences.png" alt="Contrasts account-level scope (Root Account Administrator vs. Subaccount Administrator) against course-level roles, then applies least-privilege access as a named best practice with concrete examples." loading="lazy"></div>
+            <figcaption>Contrasts account-level scope (Root Account Administrator vs. Subaccount Administrator) against course-level roles, then applies least-privilege access as a named best practice with concrete examples.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-scenario-access.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-scenario-access.png" alt="A second practice scenario &amp;mdash; assigning access for an existing program with new instructors, support staff, and stakeholders &amp;mdash; testing whether the administrator picks the right role or knows when to escalate." loading="lazy"></div>
+            <figcaption>A second practice scenario &mdash; assigning access for an existing program with new instructors, support staff, and stakeholders &mdash; testing whether the administrator picks the right role or knows when to escalate.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-manage-subaccounts.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-manage-subaccounts.png" alt="A short embedded Canvas video on viewing and managing subaccounts &amp;mdash; creating, editing, and deleting them &amp;mdash; paired with the specific task list administrators need to know going in." loading="lazy"></div>
+            <figcaption>A short embedded Canvas video on viewing and managing subaccounts &mdash; creating, editing, and deleting them &mdash; paired with the specific task list administrators need to know going in.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-support-tasks.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-support-tasks.png" alt="A real support-ticket reference table &amp;mdash; locating a missing course, verifying a user&#x27;s role, adjusting a section&#x27;s dates &amp;mdash; each row naming the exact Canvas path and linking to Instructure&#x27;s own how-to article." loading="lazy"></div>
+            <figcaption>A real support-ticket reference table &mdash; locating a missing course, verifying a user's role, adjusting a section's dates &mdash; each row naming the exact Canvas path and linking to Instructure's own how-to article.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-scenario-supporting.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-scenario-supporting.png" alt="A third practice scenario bundling three simultaneous support requests from an active program, asking which Canvas tool resolves each one." loading="lazy"></div>
+            <figcaption>A third practice scenario bundling three simultaneous support requests from an active program, asking which Canvas tool resolves each one.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-takeaways-resources.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-takeaways-resources.png" alt="Key takeaways plus a resource list (Canvas Admin, Instructor, and Troubleshooting guides) and a forward link to the dedicated troubleshooting module later in the course." loading="lazy"></div>
+            <figcaption>Key takeaways plus a resource list (Canvas Admin, Instructor, and Troubleshooting guides) and a forward link to the dedicated troubleshooting module later in the course.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-reporting-intro.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-reporting-intro.png" alt="Introduces Canvas Analytics with an explicit caveat new administrators need: not all reporting data is available at the subaccount level, and some requires root-account access." loading="lazy"></div>
+            <figcaption>Introduces Canvas Analytics with an explicit caveat new administrators need: not all reporting data is available at the subaccount level, and some requires root-account access.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-admin-analytics.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-admin-analytics.png" alt="The two-click path to Admin Analytics, followed by a ten-term reference table (Active Users, Enrollments, Page Views, Participations, and more) defining exactly what each metric means and why it matters." loading="lazy"></div>
+            <figcaption>The two-click path to Admin Analytics, followed by a ten-term reference table (Active Users, Enrollments, Page Views, Participations, and more) defining exactly what each metric means and why it matters.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-scenario-reporting.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-scenario-reporting.png" alt="A reporting-specific practice scenario &amp;mdash; a visual performance snapshot versus a full CSV export &amp;mdash; testing whether the administrator picks the right tool for each stakeholder request." loading="lazy"></div>
+            <figcaption>A reporting-specific practice scenario &mdash; a visual performance snapshot versus a full CSV export &mdash; testing whether the administrator picks the right tool for each stakeholder request.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-catalog-listing-hotspots.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-catalog-listing-hotspots.png" alt="The step that ties this module to the Pitt Professional Operations &amp;amp; Governance case study: an interactive hotspot walkthrough of an actual Catalog listing record &amp;mdash; program card, dates, pricing, and full description fields." loading="lazy"></div>
+            <figcaption>The step that ties this module to the Pitt Professional Operations &amp; Governance case study: an interactive hotspot walkthrough of an actual Catalog listing record &mdash; program card, dates, pricing, and full description fields.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-requirements-tab.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-requirements-tab.png" alt="The Requirements tab, using a real three-course Mentoring Stack example to show how auto-enrollment and ordered-completion settings work once a listing has required courses attached." loading="lazy"></div>
+            <figcaption>The Requirements tab, using a real three-course Mentoring Stack example to show how auto-enrollment and ordered-completion settings work once a listing has required courses attached.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m3-summary.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m3-summary.png" alt="A comprehensive wrap-up tying hierarchy, roles and permissions, subaccount management, reporting, governance, and Catalog listing creation together as one connected administrator skill set." loading="lazy"></div>
+            <figcaption>A comprehensive wrap-up tying hierarchy, roles and permissions, subaccount management, reporting, governance, and Catalog listing creation together as one connected administrator skill set.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="module-4">
+        <div class="module-head">
+          <span class="pill">Module 4</span>
+          <h2>Accredible Credentials Administration</h2>
+        </div>
+        <div class="module-intro">
+          <p>Module 4 shifts from Canvas to Accredible: the credential lifecycle, platform navigation, creating and managing Groups, issuing credentials, supporting recipients, reading analytics, and the governance roles that keep credentialing consistent across the institution.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-m4-overview-objectives.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-overview-objectives.png" alt="A guiding question &amp;mdash; how administrators use Accredible across the full credential lifecycle &amp;mdash; with six objectives spanning terminology, navigation, Groups, recipient support, analytics, and governance." loading="lazy"></div>
+            <figcaption>A guiding question &mdash; how administrators use Accredible across the full credential lifecycle &mdash; with six objectives spanning terminology, navigation, Groups, recipient support, analytics, and governance.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-foundations-terminology.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-foundations-terminology.png" alt="A tabbed Foundations activity opening on Terminology: Group, Credential, Recipient, Badge, Certificate, and Department, each defined with a concrete Pitt Professional example." loading="lazy"></div>
+            <figcaption>A tabbed Foundations activity opening on Terminology: Group, Credential, Recipient, Badge, Certificate, and Department, each defined with a concrete Pitt Professional example.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-foundations-journey.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-foundations-journey.png" alt="The Credential Journey tab &amp;mdash; an eight-step path from creating the learning experience through credential strategy, Group creation, design, issuance configuration, learner completion, issuance, and sharing." loading="lazy"></div>
+            <figcaption>The Credential Journey tab &mdash; an eight-step path from creating the learning experience through credential strategy, Group creation, design, issuance configuration, learner completion, issuance, and sharing.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-foundations-admin.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-foundations-admin.png" alt="The Credential Admin tab, breaking the administrator&#x27;s ongoing responsibilities into six areas &amp;mdash; planning, group management, issuance management, recipient support, analytics, and maintenance &amp;mdash; plus a linked resource list." loading="lazy"></div>
+            <figcaption>The Credential Admin tab, breaking the administrator's ongoing responsibilities into six areas &mdash; planning, group management, issuance management, recipient support, analytics, and maintenance &mdash; plus a linked resource list.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-foundations-login.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-foundations-login.png" alt="The Logging In tab, with the one detail new administrators most need: Accredible does not use Pitt&#x27;s Canvas single sign-on, so logging in requires the separate Accredible-specific account, not a Pitt Passport login." loading="lazy"></div>
+            <figcaption>The Logging In tab, with the one detail new administrators most need: Accredible does not use Pitt's Canvas single sign-on, so logging in requires the separate Accredible-specific account, not a Pitt Passport login.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-navigating-platform.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-navigating-platform.png" alt="An interactive hotspot tour of Accredible&#x27;s primary navigation bar &amp;mdash; Groups, Designs, Credentials, Pathways, Emails, Analytics, Integrations &amp;mdash; tied to a real dashboard showing live issuance and engagement numbers." loading="lazy"></div>
+            <figcaption>An interactive hotspot tour of Accredible's primary navigation bar &mdash; Groups, Designs, Credentials, Pathways, Emails, Analytics, Integrations &mdash; tied to a real dashboard showing live issuance and engagement numbers.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-info-appearance.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-info-appearance.png" alt="Drills into one navigation area in depth: the Info &amp;amp; Appearance settings where a Group&#x27;s display name, identifier, course website, description, and skills get configured." loading="lazy"></div>
+            <figcaption>Drills into one navigation area in depth: the Info &amp; Appearance settings where a Group's display name, identifier, course website, description, and skills get configured.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-groups-workflow.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-groups-workflow.png" alt="Module 4.4&#x27;s own Create &amp;rarr; Configure &amp;rarr; Issue &amp;rarr; Manage workflow diagram, framing Groups as the foundation every credential depends on before any issuance can happen." loading="lazy"></div>
+            <figcaption>Module 4.4's own Create &rarr; Configure &rarr; Issue &rarr; Manage workflow diagram, framing Groups as the foundation every credential depends on before any issuance can happen.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-editing-group.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-editing-group.png" alt="A table distinguishing edits that affect already-issued credentials (descriptions, visibility) from edits that only affect future issuance (requirements, issuance settings) &amp;mdash; a distinction administrators need before touching a live Group." loading="lazy"></div>
+            <figcaption>A table distinguishing edits that affect already-issued credentials (descriptions, visibility) from edits that only affect future issuance (requirements, issuance settings) &mdash; a distinction administrators need before touching a live Group.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-issuing-canvas.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-issuing-canvas.png" alt="Module 4.5: issuing credentials automatically through the Canvas integration versus manually, starting with the steps to create or select an Accredible Group directly from within a Canvas course." loading="lazy"></div>
+            <figcaption>Module 4.5: issuing credentials automatically through the Canvas integration versus manually, starting with the steps to create or select an Accredible Group directly from within a Canvas course.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-completion-requirements.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-completion-requirements.png" alt="A requirement-type reference table (View Content, Submit Assignment, Pass Assessment, Complete Module, or a combination) alongside the actual Canvas module-settings panel used to configure them, plus a five-step testing checklist before launch." loading="lazy"></div>
+            <figcaption>A requirement-type reference table (View Content, Submit Assignment, Pass Assessment, Complete Module, or a combination) alongside the actual Canvas module-settings panel used to configure them, plus a five-step testing checklist before launch.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-supporting-learners.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-supporting-learners.png" alt="Module 4.7: a learner-support reference table for common post-issuance requests, paired with a five-platform credential-sharing table &amp;mdash; LinkedIn, other social media, email signature, personal websites, and the unique credential URL." loading="lazy"></div>
+            <figcaption>Module 4.7: a learner-support reference table for common post-issuance requests, paired with a five-platform credential-sharing table &mdash; LinkedIn, other social media, email signature, personal websites, and the unique credential URL.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-analytics-dashboard.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-analytics-dashboard.png" alt="Module 4.8&#x27;s Analytics Overview Dashboard, with a real screenshot showing live organization-wide numbers &amp;mdash; 788 Groups, 15,800 credential owners, 734 certificate designs &amp;mdash; defined field by field in the table above it." loading="lazy"></div>
+            <figcaption>Module 4.8's Analytics Overview Dashboard, with a real screenshot showing live organization-wide numbers &mdash; 788 Groups, 15,800 credential owners, 734 certificate designs &mdash; defined field by field in the table above it.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-analytics-improve.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-analytics-improve.png" alt="Six categories for interpreting analytics &amp;mdash; Adoption, Engagement, Communication, Sharing, Participation, Impact &amp;mdash; plus the four-step path to exporting Insights data for a stakeholder report." loading="lazy"></div>
+            <figcaption>Six categories for interpreting analytics &mdash; Adoption, Engagement, Communication, Sharing, Participation, Impact &mdash; plus the four-step path to exporting Insights data for a stakeholder report.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-least-privilege.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-least-privilege.png" alt="Module 4.9 closes on governance: least-privilege access as a named principle, then three flip-card scenarios (Organization Oversight, Department Manager, Operational Support) testing which administrative role fits which responsibility." loading="lazy"></div>
+            <figcaption>Module 4.9 closes on governance: least-privilege access as a named principle, then three flip-card scenarios (Organization Oversight, Department Manager, Operational Support) testing which administrative role fits which responsibility.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m4-summary.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m4-summary.png" alt="Ties terminology, navigation, Groups, issuance, recipient support, analytics, and governance together as the full scope of what it means to administer credentials at the University of Pittsburgh." loading="lazy"></div>
+            <figcaption>Ties terminology, navigation, Groups, issuance, recipient support, analytics, and governance together as the full scope of what it means to administer credentials at the University of Pittsburgh.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="module-5">
+        <div class="module-head">
+          <span class="pill">Module 5</span>
+          <h2>Troubleshooting: Pitt Professional & Accredible</h2>
+        </div>
+        <div class="module-intro">
+          <p>The course's final content module is a dedicated troubleshooting reference for both platforms &mdash; not scattered across earlier modules, but pulled into one place administrators can return to once they're actually running things and something breaks.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-m5-overview-objectives.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m5-overview-objectives.png" alt="A guiding question focused on efficient resolution &amp;mdash; identifying the right resource and support pathway across Canvas, Canvas Catalog, or Accredible &amp;mdash; with five objectives on self-service versus escalation." loading="lazy"></div>
+            <figcaption>A guiding question focused on efficient resolution &mdash; identifying the right resource and support pathway across Canvas, Canvas Catalog, or Accredible &mdash; with five objectives on self-service versus escalation.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m5-pp-checklist.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m5-pp-checklist.png" alt="A structured Admin Support Request Checklist &amp;mdash; Receive the Request, Assess the Issue, Review, Determine the Scope &amp;mdash; explicitly framed as a flexible guide, not a rigid script, for triaging any incoming issue." loading="lazy"></div>
+            <figcaption>A structured Admin Support Request Checklist &mdash; Receive the Request, Assess the Issue, Review, Determine the Scope &mdash; explicitly framed as a flexible guide, not a rigid script, for triaging any incoming issue.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m5-pp-where-to-find-help.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m5-pp-where-to-find-help.png" alt="A nine-row Pitt Professional help-resource table mapping specific needs (Canvas administration, Catalog listings, catalog branding) directly to the correct guide, so administrators stop guessing which resource owns which problem." loading="lazy"></div>
+            <figcaption>A nine-row Pitt Professional help-resource table mapping specific needs (Canvas administration, Catalog listings, catalog branding) directly to the correct guide, so administrators stop guessing which resource owns which problem.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m5-accredible-intro.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m5-accredible-intro.png" alt="Module 5.3 opens on Accredible-specific troubleshooting, reusing the same Admin Support Request Checklist from 5.2 rather than duplicating it &amp;mdash; one triage process, applied consistently across both platforms." loading="lazy"></div>
+            <figcaption>Module 5.3 opens on Accredible-specific troubleshooting, reusing the same Admin Support Request Checklist from 5.2 rather than duplicating it &mdash; one triage process, applied consistently across both platforms.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m5-accredible-where-to-find-help.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m5-accredible-where-to-find-help.png" alt="The Accredible equivalent help-resource table &amp;mdash; general documentation, digital credential basics, delivery and troubleshooting, integrations, and webinars &amp;mdash; mirroring the Pitt Professional table&#x27;s structure for consistency." loading="lazy"></div>
+            <figcaption>The Accredible equivalent help-resource table &mdash; general documentation, digital credential basics, delivery and troubleshooting, integrations, and webinars &mdash; mirroring the Pitt Professional table's structure for consistency.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-m5-summary.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-m5-summary.png" alt="Closes the course&#x27;s content by tying the triage process and both resource tables together as the administrator&#x27;s ongoing reference, distinct from the knowledge check and certificate that follow." loading="lazy"></div>
+            <figcaption>Closes the course's content by tying the triage process and both resource tables together as the administrator's ongoing reference, distinct from the knowledge check and certificate that follow.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="module" id="completion">
+        <div class="module-head">
+          <span class="pill">Course Completion</span>
+          <h2>Knowledge Check & Completion Certificate</h2>
+        </div>
+        <div class="module-intro">
+          <p>The course closes with a ten-question knowledge check and a certificate of completion &mdash; the same certificate shown in the Certifications section of the main portfolio.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot" data-full="assets/ppa-completion-knowledge-check-intro.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-completion-knowledge-check-intro.png" alt="The knowledge check&#x27;s own instructions page &amp;mdash; three attempts allowed, ten multiple-choice and true/false questions, no time limit &amp;mdash; framed explicitly as a review tool, not a high-stakes test." loading="lazy"></div>
+            <figcaption>The knowledge check's own instructions page &mdash; three attempts allowed, ten multiple-choice and true/false questions, no time limit &mdash; framed explicitly as a review tool, not a high-stakes test.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-completion-knowledge-check-sample.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-completion-knowledge-check-sample.png" alt="A sample question testing whether administrators actually retained the hierarchy and governance concepts from Module 3, not just whether they clicked through the pages." loading="lazy"></div>
+            <figcaption>A sample question testing whether administrators actually retained the hierarchy and governance concepts from Module 3, not just whether they clicked through the pages.</figcaption>
+          </figure>
+
+          <figure class="shot" data-full="assets/ppa-completion-certificate.png" tabindex="0" role="button" aria-label="Open larger view">
+            <div class="shot-frame"><img src="assets/ppa-completion-certificate.png" alt="The course completion page: a short Qualtrics survey generates the certificate automatically, which administrators can then download and share with their supervisor or onboarding coordinator." loading="lazy"></div>
+            <figcaption>The course completion page: a short Qualtrics survey generates the certificate automatically, which administrators can then download and share with their supervisor or onboarding coordinator.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    <div class="case-closing">
+      <h2>This is one build from a broader body of work.</h2>
+      <p>I'd welcome the chance to walk through the full course, the module template, or how this approach adapts to other tool-training contexts.</p>
+      <div class="case-closing-contact">Deanna Gilkey Schmuck, MS &middot; <a href="mailto:deannagilkey@gmail.com">deannagilkey@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/deanna-gilkey-schmuck-ms-70217313" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <h3>About this build</h3>
+    <p>Every screenshot above comes from the live Canvas course. Captions describe the instructional decision behind each screen, not just what's on it. Get in touch to walk through the full course or discuss the design process in more detail.</p>
+    <p class="contact">Deanna Gilkey Schmuck, MS &mdash; <a href="mailto:deannagilkey@comcast.net">deannagilkey@comcast.net</a> &middot; <a href="mailto:deannagilkey@gmail.com">deannagilkey@gmail.com</a> &middot; <a href="tel:+14123029025">412-302-9025</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded screenshot">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbCap = document.getElementById('lightboxCap');
+  var lbClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, cap){
+    lbImg.src = src;
+    lbImg.alt = cap;
+    lbCap.textContent = cap;
+    lb.classList.add('open');
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll('.shot').forEach(function(el){
+    el.addEventListener('click', function(){
+      var full = el.getAttribute('data-full');
+      var cap = el.querySelector('figcaption').textContent;
+      openLightbox(full, cap);
+    });
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeLightbox();
+  });
+
+  /* scroll-spy for side nav */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.module'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+  function onScroll(){
+    var pos = window.scrollY + 140;
+    var current = sections[0] && sections[0].id;
+    sections.forEach(function(s){
+      if (s.offsetTop <= pos) current = s.id;
+    });
+    links.forEach(function(l){
+      l.classList.toggle('active', l.getAttribute('data-target') === current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
